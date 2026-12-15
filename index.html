@@ -118,6 +118,33 @@ h3{margin:0 0 10px;font-size:20px;color:#7A4A05}
 .endstars .e{color:#E2D9C6}
 .wlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .wlist span{background:#FDE3E3;color:#A32D2D;border-radius:12px;padding:2px 10px;font-weight:700}
+.tbar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px}
+.tbar button{border-radius:18px;padding:8px 2px 6px;color:#fff;font-weight:800;font-size:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.tbar button span{display:block;font-size:24px;line-height:1.15}
+.tbar button:active{transform:translateY(3px)}
+button.pill{font-family:inherit;cursor:pointer}
+.ptitle{flex:1;font-size:24px;font-weight:800;color:var(--pc,#7A4A05)}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.item{background:#fff;border-radius:18px;padding:6px 4px 8px;box-shadow:0 4px 0 #EBC36A;line-height:1.1;border:3px solid transparent}
+.item .ibee{width:72px;height:72px;margin:0 auto}
+.item b{display:block;font-size:13px;color:#4A2C0A}.item small{display:block;font-size:12px;font-weight:700;color:#B35310}.item i{display:block;font-style:normal;font-size:10px;color:#A89C89}
+.item.own small{color:#185FA5}.item.on{border-color:#2FBF71;background:#E9F7DE}.item.on small{color:#2E6B0A}.item.no{opacity:.55}
+.garden{background:#EAF3DE;border-radius:22px;padding:10px 6px;box-shadow:0 5px 0 #B9D99A;margin-bottom:14px}
+.grow{display:flex;align-items:center;gap:1px;margin-bottom:2px}.grow span{width:18px;font-size:12px;font-weight:800;color:#639922;flex:none}
+.gc{flex:1;height:32px;background:none;font-size:22px;padding:0;line-height:1}.gc.semilla{color:#9C7A45;font-size:30px;font-weight:800}
+.gc:active{transform:scale(1.3)}
+.gc.glow{animation:glow 1.2s ease 3;border-radius:50%}
+@keyframes glow{50%{transform:scale(1.5);background:#FFF1A8}}
+.week{display:flex;justify-content:center;gap:5px;margin:14px 0}
+.dd{width:38px;height:38px;border-radius:50%;background:#fff;border:2px dashed #F0997B;color:#993C1D;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px}
+.dd.on{background:#FFE3D3;border:2px solid #E5582B;font-size:20px}.dd.t{outline:3px solid #4A2C0A;outline-offset:1px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.st{background:#fff;border-radius:16px;padding:9px 12px;box-shadow:0 4px 0 #EBC36A}.st small{display:block;font-size:13px;color:#9A7A45;font-weight:600}.st b{font-size:22px;color:#4A2C0A}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bc i{display:block;width:100%;background:#378ADD;border-radius:8px 8px 3px 3px}.bc em{font-style:normal;font-size:12px;color:#185FA5;font-weight:700}.bc span{font-size:13px;font-weight:700;color:#9A7A45}
+.rl{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #F3E2B8;font-weight:600}.rl b{color:#EF9F27;letter-spacing:2px}
+.ta{width:100%;height:84px;border-radius:14px;border:2px solid #C9C1F2;padding:8px;font-family:monospace;font-size:12px;resize:none;margin:8px 0;user-select:text;-webkit-user-select:text}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 .note{font-size:13px;color:#9A7A45;text-align:center;margin-top:6px}
 </style>
@@ -130,11 +157,18 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 <section id="home" class="screen on">
   <div class="top">
     <div class="title">Spelling Bee</div>
-    <div class="pill">⭐ <span id="pts">0</span></div>
+    <div style="display:flex;gap:6px"><button class="pill" id="spill" onclick="openStreak()">🔥 0</button><button class="pill" onclick="openCloset()">⭐ <span id="pts">0</span></button></div>
   </div>
   <div class="card hello">
     <div class="bee float" id="beeHome"></div>
     <p id="helloTxt">¡Hola! Soy Bzzy. ¿Lista para deletrear?</p>
+  </div>
+  <div class="tbar">
+    <button onclick="openCloset()" style="background:#E0457B"><span>👗</span>Closet</button>
+    <button onclick="openGarden()" style="background:#2FBF71"><span>🌸</span>Jardín</button>
+    <button onclick="openStreak()" style="background:#E5582B"><span>🔥</span>Racha</button>
+    <button onclick="openReport()" style="background:#378ADD"><span>📊</span>Avance</button>
+    <button onclick="openBackup()" style="background:#7F6CE0"><span>💾</span>Guardar</button>
   </div>
   <div class="card">
     <h3>🗺️ Niveles</h3>
@@ -183,6 +217,15 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
     <button class="link" id="btnKb">⌨️ Mejor escribir</button>
     <div class="kb" id="kb" style="display:none"></div>
   </div>
+</section>
+
+<!-- PANEL -->
+<section id="panel" class="screen">
+  <div class="gtop">
+    <button class="back" onclick="renderHome();show('home')" aria-label="Volver">←</button>
+    <div class="ptitle" id="ptitle"></div>
+  </div>
+  <div id="pbody"></div>
 </section>
 
 <!-- LEARN -->
@@ -486,7 +529,7 @@ function nextWord(){
  G.fixed=w.split("").map(()=>false);
  shuffle([...Array(w.length).keys()]).slice(0,k).forEach(i=>G.fixed[i]=true);
  clearAns();
- const tag=G.mode==="level"?"Nivel "+(G.lvl+1):G.mode==="hard"?"Difíciles":"Bee final";
+ const tag=G.mode==="level"?"Nivel "+(G.lvl+1):G.mode==="hard"?"Difíciles":G.mode==="garden"?"🌸 Jardín":"Bee final";
  $("glabel").textContent=tag+" · palabra "+(G.i+1)+" de "+G.list.length;
  $("bar").style.width=(G.i/G.list.length*100)+"%";
  $("streak").textContent="🔥"+G.streak;
@@ -528,18 +571,18 @@ function check(){
  G.tries++;
  if(a===w){
    let pts=G.tries===1?10:5;pts=Math.max(2,pts-G.hints*2);if(G.peek)pts=Math.min(pts,3);
-   S.pts+=pts;G.streak++;
+   S.pts+=pts;G.streak++;dayLog().ok++;
    const first=G.tries===1&&G.hints===0&&!G.peek;if(first){G.firstOk++;S.wm[G.word]=(S.wm[G.word]||0)+1}
    if(!S.learned.includes(w))S.learned.push(w);
    if(G.mode==="hard"&&first){S.hard=S.hard.filter(x=>x!==G.word);S.hardBeat++}
    if(G.mode==="level"&&G.tries>1&&!S.hard.includes(G.word))S.hard.push(G.word);
-   const nm=[];award("first",nm);if(G.streak>=5)award("s5",nm);if(G.streak>=10)award("s10",nm);if(G.streak>=20)award("s20",nm);if(S.learned.length>=45)award("half",nm);if(S.hardBeat>=5)award("hard",nm);
+   const nm=[];award("first",nm);markDay(nm);if(G.streak>=5)award("s5",nm);if(G.streak>=10)award("s10",nm);if(G.streak>=20)award("s20",nm);if(S.learned.length>=45)award("half",nm);if(S.hardBeat>=5)award("hard",nm);
    save();renderBoxes(true);beep("ok");confetti();
    const stars=first?"★ ★ ★":G.tries===1?"★ ★":"★";
-   popup("good",`<div class="bee float" style="margin:0 auto">${BEE}</div><div class="fbt">${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</div><div class="fbw">${G.word}</div><div class="fbs">${stars}</div><div class="fbtx">+${pts} puntos${G.streak>1?" · 🔥 racha "+G.streak:""}</div>${nm.map(m=>`<div class="fbm">${m.ic} Nueva medalla: ${m.n}</div>`).join("")}<div class="row"><button class="btn green" onclick="advance()">Siguiente ➜</button></div>`);
+   popup("good",`<div class="bee float" style="margin:0 auto">${beeSvg()}</div><div class="fbt">${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</div><div class="fbw">${G.word}</div><div class="fbs">${stars}</div><div class="fbtx">+${pts} puntos${G.streak>1?" · 🔥 racha "+G.streak:""}</div>${nm.map(m=>`<div class="fbm">${m.ic} Nueva medalla: ${m.n}</div>`).join("")}<div class="row"><button class="btn green" onclick="advance()">Siguiente ➜</button></div>`);
    say(spellOut(G.word)+". "+G.word+"!",.9);
  }else{
-   renderBoxes(true);beep("bad");G.streak=0;$("streak").textContent="🔥0";
+   renderBoxes(true);beep("bad");G.streak=0;dayLog().bad++;S.fails[G.word]=(S.fails[G.word]||0)+1;save();$("streak").textContent="🔥0";
    if(G.tries<2){
      $("msg").textContent=OOPS[Math.floor(Math.random()*OOPS.length)]+" Las letras en rojo no van ahí. Usa 👀 Ver si necesitas ayuda.";
      setTimeout(()=>{if(G.peeking)return;clearAns();renderBoxes();sayWord()},1800);
@@ -553,7 +596,7 @@ function check(){
 function advance(){$("fb").classList.remove("on");stopSpeak();G.i++;if(G.i>=G.list.length)finish();else nextWord()}
 function award(id,nm){if(!S.medals.includes(id)){S.medals.push(id);nm.push(MEDALS.find(m=>m.id===id))}}
 function finish(){
- stopRec();const n=G.list.length,ok=G.firstOk,ratio=ok/n;
+ stopRec();if(G.mode==="garden"){save();gardenEnd();return}const n=G.list.length,ok=G.firstOk,ratio=ok/n;
  const st=ratio>=.9?3:ratio>=.7?2:1;const nm=[];
  if(G.mode==="level"){S.stars[G.lvl]=Math.max(S.stars[G.lvl]||0,st);award("lv1",nm);if(ok===n)award("perfect",nm);if(Object.keys(S.stars).length>=NLV)award("all",nm)}
  if(G.mode==="final"){award("final",nm);if(ok===n)award("champ",nm)}
@@ -588,12 +631,12 @@ function showCard(){
 function learnMic(){
  const w=L.list[L.i];
  startRec({word:w,btn:$("lmic"),heard:$("lheard"),
-  onEnd:p=>{if(!p)return;if(p===w.toLowerCase()){beep("ok");confetti(60);$("lheard").textContent="⭐ ¡Muy bien! "+PRAISE[Math.floor(Math.random()*PRAISE.length)];say(PRAISE[Math.floor(Math.random()*PRAISE.length)],.9)}
+  onEnd:p=>{if(!p)return;if(p===w.toLowerCase()){beep("ok");confetti(60);markDay();save();$("lheard").textContent="⭐ ¡Muy bien! "+PRAISE[Math.floor(Math.random()*PRAISE.length)];say(PRAISE[Math.floor(Math.random()*PRAISE.length)],.9)}
    else{beep("bad");$("lheard").textContent="Te escuché: "+p.toUpperCase().split("").join("-")+" · ¡Inténtalo otra vez!"}}});
 }
 function learnDone(){
- stopSpeak();S.studied[L.lvl]=true;const nm=[];award("study",nm);save();confetti(150);beep("ok");
- popup("good",`<div class="bee float" style="margin:0 auto">${BEE}</div><div class="fbt">¡Ya las conoces!</div><div class="fbtx">Aprendiste las 10 palabras del nivel ${L.lvl+1}. ¿Lista para jugar?</div>${nm.map(m=>`<div class="fbm">${m.ic} Nueva medalla: ${m.n}</div>`).join("")}<div class="row"><button class="btn green" onclick="closePop();startLevel(${L.lvl})">🎮 ¡A jugar!</button><button class="btn blue" onclick="closePop();startLearn(${L.lvl})">📖 Repasar</button></div>`);
+ stopSpeak();S.studied[L.lvl]=true;const nm=[];award("study",nm);markDay(nm);save();confetti(150);beep("ok");
+ popup("good",`<div class="bee float" style="margin:0 auto">${beeSvg()}</div><div class="fbt">¡Ya las conoces!</div><div class="fbtx">Aprendiste las 10 palabras del nivel ${L.lvl+1}. ¿Lista para jugar?</div>${nm.map(m=>`<div class="fbm">${m.ic} Nueva medalla: ${m.n}</div>`).join("")}<div class="row"><button class="btn green" onclick="closePop();startLevel(${L.lvl})">🎮 ¡A jugar!</button><button class="btn blue" onclick="closePop();startLearn(${L.lvl})">📖 Repasar</button></div>`);
 }
 
 /* ---------- home ---------- */
@@ -605,7 +648,7 @@ function levelMenu(l){
  <div class="msg" id="lvmsg"></div><button class="link" onclick="closePop()">Cerrar</button>`);
 }
 function renderHome(){
- $("pts").textContent=S.pts;
+ $("pts").textContent=wallet();const si=streakInfo();$("spill").textContent="🔥 "+si.n;$("spill").style.opacity=si.tod?1:.6;refreshBee();
  const lv=$("levels");lv.innerHTML="";
  const done=Object.keys(S.stars).map(Number);const unlocked=done.length?Math.max(...done)+1:0;
  for(let l=0;l<NLV;l++){const b=document.createElement("button");b.className="lvl";const st=S.stars[l]||0;const open=l<=unlocked;
@@ -626,6 +669,151 @@ function confetti(n=120){cv.width=innerWidth;cv.height=innerHeight;const cols=["
  if(!anim)loop()}
 function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.vy+=.4;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});parts=parts.filter(p=>p.y<cv.height+40&&p.life<240);anim=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null)}
 
+
+/* ================= EXTRAS: closet, jardín, racha, reporte, respaldo ================= */
+S.spent=S.spent||0;S.owned=S.owned||[];S.eq=S.eq||{};S.days=S.days||[];S.log=S.log||{};S.fails=S.fails||{};
+const wallet=()=>Math.max(0,S.pts-S.spent);
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>dkey(new Date());
+function dayLog(){const k=today();S.log[k]=S.log[k]||{s:0,ok:0,bad:0};return S.log[k]}
+function streakInfo(){const set=new Set(S.days);let d=new Date(),n=0;const tod=set.has(dkey(d));if(!tod)d.setDate(d.getDate()-1);while(set.has(dkey(d))){n++;d.setDate(d.getDate()-1)}return{n,tod}}
+function markDay(nm){const k=today();if(!S.days.includes(k)){S.days.push(k);const st=streakInfo().n;S.best=Math.max(S.best||0,st);if(nm){if(st>=3)award("d3",nm);if(st>=7)award("d7",nm);if(st>=30)award("d30",nm)}}}
+MEDALS.push({id:"d3",ic:"🔥",n:"3 días seguidos"},{id:"d7",ic:"📅",n:"7 días seguidos"},{id:"d30",ic:"🌟",n:"30 días seguidos"},{id:"dress",ic:"👗",n:"Primera prenda"},{id:"garden",ic:"🌻",n:"10 flores"});
+
+/* ---- bee con ropa ---- */
+const ITEMS=[
+ {id:"flor",slot:"head",n:"Flor",p:15,svg:`<g><circle cx="64" cy="36" r="5" fill="#F79AB5"/><circle cx="74" cy="36" r="5" fill="#F79AB5"/><circle cx="62" cy="45" r="5" fill="#F79AB5"/><circle cx="76" cy="45" r="5" fill="#F79AB5"/><circle cx="69" cy="50" r="5" fill="#F79AB5"/><circle cx="69" cy="42" r="4.5" fill="#FFC928" stroke="#D89A0A" stroke-width="1.5"/></g>`},
+ {id:"mono",slot:"head",n:"Moño",p:20,svg:`<path d="M54 30 L68 40 L54 50Z M82 30 L68 40 L82 50Z" fill="#E0457B" stroke="#A3214F" stroke-width="2"/><circle cx="68" cy="40" r="4.5" fill="#A3214F"/>`},
+ {id:"gorra",slot:"head",n:"Gorra",p:25,hide:1,svg:`<path d="M66 44 Q82 14 100 40 Z" fill="#378ADD" stroke="#0C447C" stroke-width="2.5"/><path d="M96 38 Q112 38 116 46 L98 44Z" fill="#0C447C"/><circle cx="83" cy="22" r="3" fill="#0C447C"/>`},
+ {id:"lentes",slot:"eyes",n:"Lentes",p:30,svg:`<circle cx="76" cy="62" r="8" fill="none" stroke="#D4537E" stroke-width="3"/><circle cx="91" cy="64" r="8" fill="none" stroke="#D4537E" stroke-width="3"/><line x1="83" y1="62" x2="84" y2="62" stroke="#D4537E" stroke-width="3"/>`},
+ {id:"bufanda",slot:"body",n:"Bufanda",p:30,svg:`<path d="M58 42 Q66 72 58 103" stroke="#2FBF71" stroke-width="11" fill="none"/><path d="M58 42 Q66 72 58 103" stroke="#fff" stroke-width="11" stroke-dasharray="4 8" fill="none" opacity=".5"/><path d="M60 92 L66 114 L76 110 L66 90Z" fill="#2FBF71"/>`},
+ {id:"santa",slot:"head",n:"Gorro navideño",p:40,hide:1,svg:`<path d="M66 42 Q76 6 108 18 L102 42Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="2"/><rect x="62" y="37" width="46" height="9" rx="4.5" fill="#fff" stroke="#ccc"/><circle cx="108" cy="18" r="6" fill="#fff" stroke="#ccc"/>`},
+ {id:"sol",slot:"eyes",n:"Lentes de sol",p:40,svg:`<rect x="67" y="55" width="17" height="13" rx="5" fill="#2C2C2C"/><rect x="85" y="57" width="15" height="13" rx="5" fill="#2C2C2C"/><line x1="84" y1="60" x2="86" y2="60" stroke="#2C2C2C" stroke-width="3"/><rect x="70" y="57" width="5" height="3" rx="1.5" fill="#fff" opacity=".7"/>`},
+ {id:"collar",slot:"body",n:"Collar de perlas",p:50,svg:`${[[60,92],[65,97],[71,100],[78,101],[85,99],[91,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#fff" stroke="#B3B3B3" stroke-width="1.2"/>`).join("")}`},
+ {id:"antifaz",slot:"eyes",n:"Antifaz de héroe",p:60,svg:`<path d="M64 58 Q75 50 83 59 Q91 51 102 58 Q103 70 91 70 Q84 67 82 69 Q70 72 64 58Z" fill="#7F6CE0" stroke="#3C3489" stroke-width="2"/><circle cx="76" cy="62" r="3.6" fill="#fff"/><circle cx="90" cy="63" r="3.6" fill="#fff"/><circle cx="76" cy="62" r="2.2" fill="#4A2C0A"/><circle cx="90" cy="63" r="2.2" fill="#4A2C0A"/>`},
+ {id:"mago",slot:"head",n:"Sombrero de mago",p:70,hide:1,svg:`<path d="M68 42 L86 -2 L104 40Z" fill="#7F6CE0" stroke="#3C3489" stroke-width="2.5"/><circle cx="86" cy="20" r="2.6" fill="#FAC775"/><circle cx="92" cy="31" r="2" fill="#FAC775"/><circle cx="80" cy="33" r="1.8" fill="#FAC775"/><path d="M62 42 Q86 48 110 40" stroke="#3C3489" stroke-width="6" fill="none" stroke-linecap="round"/>`},
+ {id:"capa",slot:"back",n:"Capa de héroe",p:90,svg:`<path d="M52 46 Q8 58 6 108 Q34 98 58 102 Z" fill="#E24B4A" stroke="#A32D2D" stroke-width="2.5"/>`},
+ {id:"corona",slot:"head",n:"Corona",p:120,hide:1,svg:`<path d="M66 42 L69 18 L78 30 L86 12 L94 30 L103 18 L104 42Z" fill="#EF9F27" stroke="#854F0B" stroke-width="2.5"/><circle cx="86" cy="22" r="3" fill="#E24B4A"/><circle cx="73" cy="34" r="2.2" fill="#378ADD"/><circle cx="99" cy="34" r="2.2" fill="#2FBF71"/>`}
+];
+const ITEM=id=>ITEMS.find(i=>i.id===id);
+function beeSvg(eq){
+ eq=eq||S.eq;const g=s=>eq[s]?ITEM(eq[s]).svg:"";const head=eq.head?ITEM(eq.head):null;
+ return `<svg viewBox="0 -6 120 126" width="100%" height="100%">${g("back")}<ellipse cx="45" cy="38" rx="20" ry="14" fill="#CFEAFF" stroke="#7FB6E0" stroke-width="3" transform="rotate(-25 45 38)"/><ellipse cx="72" cy="36" rx="18" ry="13" fill="#CFEAFF" stroke="#7FB6E0" stroke-width="3" transform="rotate(20 72 36)"/><ellipse cx="60" cy="72" rx="40" ry="32" fill="#FFC928" stroke="#4A2C0A" stroke-width="4"/><path d="M45 42 Q40 72 45 102" stroke="#4A2C0A" stroke-width="9" fill="none"/><path d="M70 42 Q76 72 70 102" stroke="#4A2C0A" stroke-width="9" fill="none"/><path d="M20 72 L8 76 L20 80Z" fill="#4A2C0A"/>${g("body")}<circle cx="91" cy="64" r="5" fill="#4A2C0A"/><circle cx="93" cy="62" r="1.6" fill="#fff"/><circle cx="76" cy="62" r="5" fill="#4A2C0A"/><circle cx="78" cy="60" r="1.6" fill="#fff"/><path d="M74 78 Q83 86 92 77" stroke="#4A2C0A" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="97" cy="74" r="4" fill="#F79AB5"/><circle cx="70" cy="74" r="4" fill="#F79AB5"/>${g("eyes")}${head&&head.hide?"":`<path d="M80 42 Q78 26 86 20" stroke="#4A2C0A" stroke-width="3" fill="none"/><circle cx="87" cy="19" r="4" fill="#4A2C0A"/>`}${g("head")}</svg>`;
+}
+function refreshBee(){$("beeHome").innerHTML=beeSvg();$("beeEnd").innerHTML=beeSvg()}
+
+/* ---- panel genérico ---- */
+function openPanel(title,html,color){stopSpeak();$("ptitle").textContent=title;$("pbody").innerHTML=html;$("panel").style.setProperty("--pc",color||"#F08A24");show("panel")}
+
+/* ---- closet ---- */
+function openCloset(){
+ const slotN={head:"Cabeza",eyes:"Ojos",body:"Cuello",back:"Espalda"};
+ openPanel("👗 Closet de Bzzy",`<div class="card" style="text-align:center"><div class="bee float" style="width:150px;height:150px;margin:0 auto">${beeSvg()}</div><div class="pill" style="display:inline-block;margin-top:6px">⭐ ${wallet()} para gastar</div></div>
+ <div class="items">${ITEMS.map(it=>{const own=S.owned.includes(it.id),on=S.eq[it.slot]===it.id,can=wallet()>=it.p;
+  return `<button class="item ${on?"on":own?"own":can?"":"no"}" onclick="tapItem('${it.id}')"><div class="ibee">${beeSvg({[it.slot]:it.id})}</div><b>${it.n}</b><small>${on?"✔ puesta":own?"Toca para poner":(can?"":"🔒 ")+it.p+" ⭐"}</small><i>${slotN[it.slot]}</i></button>`}).join("")}</div>`,"#E0457B");
+}
+function tapItem(id){
+ const it=ITEM(id);
+ if(S.owned.includes(id)){S.eq[it.slot]=S.eq[it.slot]===id?undefined:id;save();beep();openCloset();return}
+ if(wallet()<it.p){beep("bad");popup("oops",`<div class="fbt">¡Te faltan estrellas!</div><div class="fbtx">Necesitas <b>${it.p-wallet()} ⭐</b> más para el ${it.n.toLowerCase()}. ¡Sigue deletreando!</div><div class="row"><button class="btn orange" onclick="closePop()">OK</button></div>`);return}
+ popup("good",`<div class="ibee" style="width:120px;height:120px;margin:0 auto">${beeSvg(Object.assign({},S.eq,{[it.slot]:id}))}</div><div class="fbt" style="font-size:26px">¿Comprar ${it.n.toLowerCase()}?</div><div class="fbtx">Cuesta ${it.p} ⭐ · te quedarían ${wallet()-it.p} ⭐</div><div class="row"><button class="btn green" onclick="buyItem('${id}')">¡Comprar!</button><button class="btn gray" onclick="closePop()">No</button></div>`);
+}
+function buyItem(id){const it=ITEM(id),nm=[];S.spent+=it.p;S.owned.push(id);S.eq[it.slot]=id;award("dress",nm);save();closePop();confetti(90);beep("ok");say("Wow! So cool!",.9);openCloset()}
+
+/* ---- jardín ---- */
+function plantOf(w){const m=S.wm[w]||0;if(m>=2)return"flor";if(m>=1||S.learned.includes(w.toLowerCase()))return"brote";return"semilla"}
+function openGarden(){
+ const FL=["🌸","🌻","🌷","🌼","🌺","💐"];let nf=0,nb=0;
+ const cells=WORDS.map((x,i)=>{const p=plantOf(x[0]);if(p==="flor")nf++;if(p==="brote")nb++;
+  return `<button class="gc ${p} ${x[0]===lastGrown?"glow":""}" onclick="gardenTap('${x[0]}')">${p==="flor"?FL[i%FL.length]:p==="brote"?"🌱":"·"}</button>`});
+ if(nf>=10){const nm=[];award("garden",nm);save()}
+ openPanel("🌸 Mi jardín",`<div class="card" style="text-align:center"><div style="font-size:22px;font-weight:800;color:#3B6D11">${nf} flores · ${nb} brotes</div><div style="font-size:14px;color:#639922">Cada palabra que dominas se vuelve flor 🌻</div></div>
+ <div class="garden">${[...Array(NLV)].map((_,l)=>`<div class="grow"><span>${l+1}</span>${cells.slice(l*PER,l*PER+PER).join("")}</div>`).join("")}</div>
+ <div class="card" style="text-align:center;font-weight:700;color:#3B6D11" id="gname">Toca una planta para practicar su palabra 🎤</div>
+ <div class="note">🌻 flor = la deletreó bien 2 veces sin ayuda · 🌱 brote = ya la conoce · · semilla = nueva</div>`,"#2FBF71");
+}
+
+let lastGrown="";
+function gardenTap(w){
+ const m=ES[w]||["","🐝"],p=plantOf(w);
+ popup("good",`<div style="font-size:52px;line-height:1">${m[1]}</div><div class="lword" style="font-size:32px">${w}</div><div class="lmean">${m[0]}</div>
+ <div class="boxes" id="gpbox">${w.split("").map(c=>`<div class="bx f">${c}</div>`).join("")}</div>
+ <div class="fbtx">${p==="flor"?"🌻 Ya es flor · ¡hazla brillar!":p==="brote"?"🌱 Es un brote · ¡ayúdala a florecer!":"· Es una semilla · ¡siémbrala!"}</div>
+ <div class="row"><button class="btn blue" onclick="spellAnim('${w}',document.getElementById('gpbox'))">🔤 Oír</button><button class="btn green" onclick="closePop();startGarden('${w}')">🎤 ¡Practicar!</button></div>
+ <button class="link" onclick="stopSpeak();closePop()">Cerrar</button>`);
+ sizeBoxes($("gpbox"),w.length);setTimeout(()=>spellAnim(w,$("gpbox")),300);
+}
+function startGarden(w){stopSpeak();startGame("garden",[w]);G.before=plantOf(w)}
+function gardenEnd(){
+ const w=G.word,b=G.before,a=plantOf(w),ok=G.firstOk>0||!G.miss.length;
+ lastGrown=w;openGarden();
+ const ic={semilla:"·",brote:"🌱",flor:"🌻"};
+ let t,tx;
+ if(G.miss.length){t="¡Sigue regándola! 💧";tx=`Practica <b>${w}</b> otra vez y crecerá.`}
+ else if(a!==b){t="¡Tu planta creció!";tx=`<span style="font-size:40px">${ic[b]} ➜ ${ic[a]}</span><br><b>${w}</b>`;confetti(140)}
+ else if(a==="flor"){t="✨ ¡Tu flor brilla!";tx=`<b>${w}</b> ya es una de tus flores 🌻`;confetti(80)}
+ else {t="¡Muy bien! 🌱";tx=`Acierta <b>${w}</b> a la primera y sin ayuda para que crezca.`}
+ popup(G.miss.length?"oops":"good",`<div class="fbt" style="font-size:28px">${t}</div><div class="fbtx">${tx}</div><div class="row"><button class="btn green" onclick="closePop()">🌸 Al jardín</button></div>`);
+}
+
+/* ---- racha ---- */
+function openStreak(){
+ const {n,tod}=streakInfo(),set=new Set(S.days),d=new Date(),dow=(d.getDay()+6)%7,mon=new Date(d);mon.setDate(d.getDate()-dow);
+ const L=["L","M","M","J","V","S","D"];
+ const week=L.map((l,i)=>{const x=new Date(mon);x.setDate(mon.getDate()+i);const k=dkey(x),done=set.has(k),isT=k===today();return `<div class="dd ${done?"on":""} ${isT?"t":""}">${done?"🔥":l}</div>`}).join("");
+ const next=n<3?3:n<7?7:n<30?30:null;
+ openPanel("🔥 Mi racha",`<div class="card" style="text-align:center"><div style="font-size:${40+Math.min(n,30)*1.5}px;line-height:1">🔥</div><div style="font-size:34px;font-weight:800;color:#C2410C">${n} ${n===1?"día":"días"}</div><div style="font-weight:700;color:#9A4A10">${tod?"¡Ya practicaste hoy! 🎉":n?"¡Practica hoy para que no se apague!":"Practica hoy para encender tu fuego"}</div>
+ <div class="week">${week}</div>
+ ${next?`<div class="fbtx">Faltan <b>${next-n}</b> días para la medalla de ${next} días 🏅</div>`:"<div class='fbtx'>¡Eres imparable! 🌟</div>"}
+ <div class="note">Tu mejor racha: ${Math.max(S.best||0,n)} días</div></div>`,"#E5582B");
+}
+
+/* ---- reporte ---- */
+function openReport(){
+ const last=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);return{k:dkey(x),l:["D","L","M","M","J","V","S"][x.getDay()]}});
+ let secs=0,ok=0,bad=0,days=0;last.forEach(o=>{const g=S.log[o.k];if(g){secs+=g.s;ok+=g.ok;bad+=g.bad}if(S.days.includes(o.k))days++});
+ const mx=Math.max(60,...last.map(o=>(S.log[o.k]||{s:0}).s));
+ const dom=WORDS.filter(x=>(S.wm[x[0]]||0)>=2).length,known=WORDS.filter(x=>plantOf(x[0])!=="semilla").length;
+ const fm=s=>{const m=Math.round(s/60);return m>=60?Math.floor(m/60)+" h "+(m%60)+" min":m+" min"};
+ const top=Object.entries(S.fails).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const lv=[...Array(NLV)].map((_,l)=>{const st=S.stars[l]||0;return `<div class="rl"><span>Nivel ${l+1}</span><b>${st?"★".repeat(st)+"☆".repeat(3-st):S.studied[l]?"aprendido":"—"}</b></div>`}).join("");
+ openPanel("📊 Reporte de avance",`<div class="stats">
+ <div class="st"><small>Dominadas</small><b>${dom} / ${WORDS.length}</b></div>
+ <div class="st"><small>Conoce</small><b>${known} / ${WORDS.length}</b></div>
+ <div class="st"><small>Tiempo (7 días)</small><b>${fm(secs)}</b></div>
+ <div class="st"><small>Aciertos (7 días)</small><b>${ok+bad?Math.round(ok/(ok+bad)*100)+"%":"—"}</b></div>
+ <div class="st"><small>Días practicados</small><b>${days} de 7</b></div>
+ <div class="st"><small>Racha actual</small><b>🔥 ${streakInfo().n}</b></div></div>
+ <div class="card"><h3>Minutos por día</h3><div class="bars">${last.map(o=>{const s=(S.log[o.k]||{s:0}).s;return `<div class="bc"><em>${Math.round(s/60)}</em><i style="height:${Math.max(3,s/mx*90)}px"></i><span>${o.l}</span></div>`}).join("")}</div></div>
+ <div class="card"><h3>Le cuestan más</h3>${top.length?`<div class="wlist" style="justify-content:flex-start">${top.map(([w,c])=>`<span>${w} ×${c}</span>`).join("")}</div>`:"<div class='note'>Aún no hay errores registrados 🎉</div>"}
+ ${S.hard.length?`<div class="note" style="text-align:left;margin-top:8px">En repaso ahora: ${S.hard.join(", ")}</div>`:""}</div>
+ <div class="card"><h3>Niveles</h3>${lv}</div>
+ <div class="note">Puntos ganados en total: ${S.pts} ⭐ · medallas: ${S.medals.length} de ${MEDALS.length}</div>`,"#378ADD");
+}
+
+/* ---- respaldo ---- */
+function exportCode(){return "BZ1-"+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
+function openBackup(){
+ const code=exportCode();
+ openPanel("💾 Guardar avance",`<div class="card"><h3>📤 Guardar copia</h3><div class="note" style="text-align:left">Guarda este código. Con él recuperas todo el avance en este u otro celular.</div>
+ <textarea id="bcode" readonly class="ta">${code}</textarea>
+ <div class="row"><button class="btn blue" onclick="copyCode()">📋 Copiar</button><button class="btn green" onclick="window.open('https://wa.me/?text='+encodeURIComponent('Mi avance de Spelling Bee 🐝\\n'+document.getElementById('bcode').value),'_blank')">💬 WhatsApp</button></div><div class="msg" id="bmsg" style="color:#2E6B0A"></div></div>
+ <div class="card"><h3>📥 Recuperar avance</h3><div class="note" style="text-align:left">Pega aquí un código guardado. ⚠️ Reemplaza el avance de este celular.</div>
+ <textarea id="bin" class="ta" placeholder="BZ1-..."></textarea>
+ <div class="row"><button class="btn orange" onclick="importCode()">Recuperar</button></div><div class="msg" id="imsg"></div></div>`,"#7F6CE0");
+}
+function copyCode(){const t=$("bcode");t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>$("bmsg").textContent="¡Copiado! ✔").catch(()=>{try{document.execCommand("copy");$("bmsg").textContent="¡Copiado! ✔"}catch(e){$("bmsg").textContent="Mantén presionado el texto para copiarlo"}})}
+function importCode(){
+ let v=$("bin").value.trim();const m=v.match(/BZ1-[A-Za-z0-9+/=]+/);
+ try{if(!m)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(m[0].slice(4)))));if(typeof o!=="object"||o.pts===undefined)throw 0;
+  popup("oops",`<div class="fbt" style="font-size:26px">¿Reemplazar avance?</div><div class="fbtx">El código tiene ${o.pts} ⭐ y ${(o.medals||[]).length} medallas. El avance actual de este celular se perderá.</div><div class="row"><button class="btn green" id="doImp">Sí, recuperar</button><button class="btn gray" onclick="closePop()">Cancelar</button></div>`);
+  $("doImp").onclick=()=>{S=Object.assign({pts:0,stars:{},hard:[],medals:[],learned:[],hardBeat:0,studied:{},wm:{},spent:0,owned:[],eq:{},days:[],log:{},fails:{}},o);save();closePop();confetti();beep("ok");refreshBee();renderHome();show("home")};
+ }catch(e){$("imsg").textContent="Ese código no es válido. Revisa que esté completo."}
+}
+
+/* ---- tiempo de práctica ---- */
+setInterval(()=>{if(document.visibilityState==="visible"&&($("game").classList.contains("on")||$("learn").classList.contains("on"))){dayLog().s+=5;save()}},5000);
+
 /* ---------- wiring ---------- */
 $("btnSay").onclick=()=>sayWord();
 $("btnRepeat").onclick=()=>sayWord();
@@ -639,7 +827,7 @@ $("btnMic").onclick=()=>{if(G.peeking)return;const ok=startRec({word:G.word,btn:
 $("btnCheck").onclick=check;
 $("btnClear").onclick=()=>{stopRec();clearAns();$("msg").textContent="";renderBoxes()};
 $("btnKb").onclick=()=>useKb(!kbOn);
-$("btnBack").onclick=()=>{stopRec();stopSpeak();renderHome();show("home")};
+$("btnBack").onclick=()=>{stopRec();stopSpeak();if(G.mode==="garden"){openGarden();return}renderHome();show("home")};
 $("lback").onclick=()=>{stopRec();stopSpeak();renderHome();show("home")};
 $("lsay").onclick=()=>say(L.list[L.i],.8);
 $("lspell").onclick=()=>spellAnim(L.list[L.i],$("lboxes"));
@@ -651,9 +839,9 @@ $("lnext").onclick=()=>{if(L.i<L.list.length-1){L.i++;showCard()}else learnDone(
 $("btnMap").onclick=()=>{renderHome();show("home")};
 $("btnAgain").onclick=()=>{if(G.mode==="level")startLevel(G.lvl);else if(G.mode==="final")$("btnFinal").onclick();else $("btnHard").onclick()};
 $("btnNext").onclick=()=>levelMenu(G.lvl+1);
-$("btnHard").onclick=()=>{if(!S.hard.length){popup("good",`<div class="bee float" style="margin:0 auto">${BEE}</div><div class="fbt">¡No tienes palabras difíciles!</div><div class="fbtx">Las palabras que falles aparecerán aquí para practicarlas.</div><div class="row"><button class="btn green" onclick="closePop()">OK</button></div>`);return}startGame("hard",shuffle(S.hard).slice(0,10))};
+$("btnHard").onclick=()=>{if(!S.hard.length){popup("good",`<div class="bee float" style="margin:0 auto">${beeSvg()}</div><div class="fbt">¡No tienes palabras difíciles!</div><div class="fbtx">Las palabras que falles aparecerán aquí para practicarlas.</div><div class="row"><button class="btn green" onclick="closePop()">OK</button></div>`);return}startGame("hard",shuffle(S.hard).slice(0,10))};
 $("btnFinal").onclick=()=>startGame("final",shuffle(WORDS.map(x=>x[0])).slice(0,20));
-useKb(kbOn);renderHome();
+useKb(kbOn);renderHome();refreshBee();
 if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
 </script>
 </body>
