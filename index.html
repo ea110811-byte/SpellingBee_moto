@@ -118,9 +118,9 @@ h3{margin:0 0 10px;font-size:20px;color:#7A4A05}
 .endstars .e{color:#E2D9C6}
 .wlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .wlist span{background:#FDE3E3;color:#A32D2D;border-radius:12px;padding:2px 10px;font-weight:700}
-.tbar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-bottom:14px}
-.tbar button{border-radius:18px;padding:8px 2px 6px;color:#fff;font-weight:800;font-size:12px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.tbar button span{display:block;font-size:24px;line-height:1.15}
+.tbar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
+.tbar button{border-radius:16px;padding:7px 4px;color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;gap:5px}
+.tbar button span{font-size:20px;line-height:1}
 .tbar button:active{transform:translateY(3px)}
 button.pill{font-family:inherit;cursor:pointer}
 .ptitle{flex:1;font-size:24px;font-weight:800;color:var(--pc,#7A4A05)}
@@ -145,6 +145,17 @@ button.pill{font-family:inherit;cursor:pointer}
 .bc i{display:block;width:100%;background:#378ADD;border-radius:8px 8px 3px 3px}.bc em{font-style:normal;font-size:12px;color:#185FA5;font-weight:700}.bc span{font-size:13px;font-weight:700;color:#9A7A45}
 .rl{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #F3E2B8;font-weight:600}.rl b{color:#EF9F27;letter-spacing:2px}
 .ta{width:100%;height:84px;border-radius:14px;border:2px solid #C9C1F2;padding:8px;font-family:monospace;font-size:12px;resize:none;margin:8px 0;user-select:text;-webkit-user-select:text}
+.wsts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.wst{border-radius:14px;padding:6px 2px;font-size:11px;font-weight:700;line-height:1.1;border:3px solid transparent}.wst b{display:block;font-size:20px}.wst.sel{border-color:#4A2C0A}
+.wq{width:100%;border-radius:14px;border:2px solid #EBC36A;padding:9px 12px;font-family:inherit;font-size:16px;margin-bottom:8px;background:#fff;user-select:text;-webkit-user-select:text}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.chip{background:#fff;border-radius:14px;padding:3px 11px;font-weight:700;font-size:13px;color:#854F0B;box-shadow:0 2px 0 #EBC36A}.chip.sel{background:#854F0B;color:#fff}
+.sorts{font-size:13px;color:#9A7A45;font-weight:600;margin-bottom:10px}.sorts button{background:none;font-weight:700;font-size:13px;color:#9A7A45;padding:2px}.sorts button.sel{color:#854F0B;text-decoration:underline}
+#wlist{display:flex;flex-direction:column;gap:7px}
+.wrow{background:#fff;display:flex;align-items:center;gap:9px;padding:8px 10px;border-left:7px solid #ccc;border-radius:0 14px 14px 0;box-shadow:0 3px 0 #EBC36A;text-align:left}
+.wrow:active{transform:translateY(2px)}.glowrow{animation:glow2 1.2s ease 2}@keyframes glow2{50%{background:#FFF1A8}}
+.wn{flex:none;min-width:26px;height:26px;border-radius:13px;background:#FFF1D6;color:#854F0B;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.we{font-size:22px;flex:none}.wt{flex:1;min-width:0;line-height:1.15}.wt b{display:block;font-size:17px;color:#4A2C0A}.wt small{font-size:12px;color:#9A7A45;font-weight:600}
+.ws{text-align:right;line-height:1.1;flex:none}.ws em{font-style:normal;font-size:15px;display:block}.ws small{font-size:11px;font-weight:700}.wm{font-size:18px;flex:none}
 canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 .note{font-size:13px;color:#9A7A45;text-align:center;margin-top:6px}
 </style>
@@ -169,6 +180,7 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
     <button onclick="openStreak()" style="background:#E5582B"><span>🔥</span>Racha</button>
     <button onclick="openReport()" style="background:#378ADD"><span>📊</span>Avance</button>
     <button onclick="openBackup()" style="background:#7F6CE0"><span>💾</span>Guardar</button>
+    <button onclick="openWords()" style="background:#854F0B"><span>📋</span>Palabras</button>
   </div>
   <div class="card">
     <h3>🗺️ Niveles</h3>
@@ -514,7 +526,7 @@ document.addEventListener("keydown",e=>{if(!$("game").classList.contains("on")||
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function lvWords(l){return WORDS.slice(l*PER,l*PER+PER).map(x=>x[0])}
 function startLevel(l){startGame("level",shuffle(lvWords(l)),l)}
-function startGame(mode,list,lvl){G={mode,list,lvl,i:0,firstOk:0,miss:[],streak:0,ans:[],fixed:[],tries:0,hints:0,peek:false,peeking:false,word:""};show("game");nextWord()}
+function startGame(mode,list,lvl,from){G={mode,list,lvl,from,i:0,firstOk:0,miss:[],streak:0,ans:[],fixed:[],tries:0,hints:0,peek:false,peeking:false,word:""};show("game");nextWord()}
 function givenCount(w){
  if(G.mode==="final")return 0;
  const m=S.wm[w]||0,n=w.length;
@@ -529,7 +541,7 @@ function nextWord(){
  G.fixed=w.split("").map(()=>false);
  shuffle([...Array(w.length).keys()]).slice(0,k).forEach(i=>G.fixed[i]=true);
  clearAns();
- const tag=G.mode==="level"?"Nivel "+(G.lvl+1):G.mode==="hard"?"Difíciles":G.mode==="garden"?"🌸 Jardín":"Bee final";
+ const tag=G.mode==="level"?"Nivel "+(G.lvl+1):G.mode==="hard"?"Difíciles":G.mode==="garden"?(G.from==="list"?"📋 Mis palabras":"🌸 Jardín"):"Bee final";
  $("glabel").textContent=tag+" · palabra "+(G.i+1)+" de "+G.list.length;
  $("bar").style.width=(G.i/G.list.length*100)+"%";
  $("streak").textContent="🔥"+G.streak;
@@ -734,26 +746,63 @@ function openGarden(){
 }
 
 let lastGrown="";
-function gardenTap(w){
+function gardenTap(w,from){from=from||'garden';
  const m=ES[w]||["","🐝"],p=plantOf(w);
  popup("good",`<div style="font-size:52px;line-height:1">${m[1]}</div><div class="lword" style="font-size:32px">${w}</div><div class="lmean">${m[0]}</div>
  <div class="boxes" id="gpbox">${w.split("").map(c=>`<div class="bx f">${c}</div>`).join("")}</div>
  <div class="fbtx">${p==="flor"?"🌻 Ya es flor · ¡hazla brillar!":p==="brote"?"🌱 Es un brote · ¡ayúdala a florecer!":"· Es una semilla · ¡siémbrala!"}</div>
- <div class="row"><button class="btn blue" onclick="spellAnim('${w}',document.getElementById('gpbox'))">🔤 Oír</button><button class="btn green" onclick="closePop();startGarden('${w}')">🎤 ¡Practicar!</button></div>
+ <div class="row"><button class="btn blue" onclick="spellAnim('${w}',document.getElementById('gpbox'))">🔤 Oír</button><button class="btn green" onclick="closePop();startGarden('${w}','${from}')">🎤 ¡Practicar!</button></div>
  <button class="link" onclick="stopSpeak();closePop()">Cerrar</button>`);
  sizeBoxes($("gpbox"),w.length);setTimeout(()=>spellAnim(w,$("gpbox")),300);
 }
-function startGarden(w){stopSpeak();startGame("garden",[w]);G.before=plantOf(w)}
+function startGarden(w,from){stopSpeak();startGame("garden",[w],undefined,from||"garden");G.before=plantOf(w)}
 function gardenEnd(){
  const w=G.word,b=G.before,a=plantOf(w),ok=G.firstOk>0||!G.miss.length;
- lastGrown=w;openGarden();
+ lastGrown=w;if(G.from==="list")openWords();else openGarden();
  const ic={semilla:"·",brote:"🌱",flor:"🌻"};
  let t,tx;
  if(G.miss.length){t="¡Sigue regándola! 💧";tx=`Practica <b>${w}</b> otra vez y crecerá.`}
  else if(a!==b){t="¡Tu planta creció!";tx=`<span style="font-size:40px">${ic[b]} ➜ ${ic[a]}</span><br><b>${w}</b>`;confetti(140)}
  else if(a==="flor"){t="✨ ¡Tu flor brilla!";tx=`<b>${w}</b> ya es una de tus flores 🌻`;confetti(80)}
  else {t="¡Muy bien! 🌱";tx=`Acierta <b>${w}</b> a la primera y sin ayuda para que crezca.`}
- popup(G.miss.length?"oops":"good",`<div class="fbt" style="font-size:28px">${t}</div><div class="fbtx">${tx}</div><div class="row"><button class="btn green" onclick="closePop()">🌸 Al jardín</button></div>`);
+ popup(G.miss.length?"oops":"good",`<div class="fbt" style="font-size:28px">${t}</div><div class="fbtx">${tx}</div><div class="row"><button class="btn green" onclick="closePop()">${G.from==="list"?"📋 A mis palabras":"🌸 Al jardín"}</button></div>`);
+}
+
+/* ---- mis palabras ---- */
+const STAT={cuesta:{n:"Le cuesta",st:"★☆☆",c:"#E24B4A",tc:"#A32D2D",r:0},apr:{n:"Aprendiendo",st:"★★☆",c:"#EF9F27",tc:"#854F0B",r:1},nueva:{n:"Nueva",st:"☆☆☆",c:"#B3B3B3",tc:"#5E5E5E",r:2},dom:{n:"Dominada",st:"★★★",c:"#639922",tc:"#3B6D11",r:3}};
+function statusOf(w){const m=S.wm[w]||0,f=S.fails[w]||0;
+ if(m>=2)return"dom";
+ if(S.hard.includes(w)||(f>=2&&m===0))return"cuesta";
+ if(m>=1||S.learned.includes(w.toLowerCase())||f>0)return"apr";
+ return"nueva"}
+let WF={f:"all",sort:"hard",q:""};
+function sortedWords(){
+ const arr=WORDS.map((x,i)=>({w:x[0],i,s:statusOf(x[0]),f:S.fails[x[0]]||0}));
+ if(WF.sort==="az")arr.sort((a,b)=>a.w.toLowerCase().localeCompare(b.w.toLowerCase()));
+ else if(WF.sort==="hard")arr.sort((a,b)=>STAT[a.s].r-STAT[b.s].r||b.f-a.f||a.i-b.i);
+ return arr}
+function openWords(){
+ const cnt={dom:0,apr:0,cuesta:0,nueva:0};WORDS.forEach(x=>cnt[statusOf(x[0])]++);
+ const box=(k,bg,tc)=>`<button class="wst ${WF.f===k?"sel":""}" style="background:${bg};color:${tc}" onclick="WF.f=WF.f==='${k}'?'all':'${k}';openWords()"><b>${cnt[k]}</b>${STAT[k].n==="Le cuesta"?"Le cuestan":STAT[k].n==="Dominada"?"Dominadas":STAT[k].n==="Nueva"?"Nuevas":"Aprendiendo"}</button>`;
+ openPanel("📋 Mis palabras",`<div class="wsts">${box("dom","#EAF3DE","#27500A")}${box("apr","#FAEEDA","#633806")}${box("cuesta","#FCEBEB","#791F1F")}${box("nueva","#EFEFEF","#444")}</div>
+ <button class="btn" style="background:#E24B4A;width:100%;margin-bottom:10px" onclick="practiceHardest()">🎯 Practicar las 10 más difíciles</button>
+ <input id="wq" class="wq" placeholder="🔎 Buscar palabra o número..." value="${WF.q}" oninput="WF.q=this.value;renderWordList()">
+ <div class="chips">${[["all","Todas"],["cuesta","Le cuestan"],["apr","Aprendiendo"],["dom","Dominadas"],["nueva","Nuevas"]].map(([k,n])=>`<button class="chip ${WF.f===k?"sel":""}" onclick="WF.f='${k}';openWords()">${n}</button>`).join("")}</div>
+ <div class="sorts">↕ Ordenar: ${[["hard","Más difíciles"],["lvl","Hoja 1–90"],["az","A–Z"]].map(([k,n])=>`<button class="${WF.sort===k?"sel":""}" onclick="WF.sort='${k}';openWords()">${n}</button>`).join(" · ")}</div>
+ <div id="wlist"></div>`,"#854F0B");
+ renderWordList();
+}
+function renderWordList(){
+ const q=WF.q.trim().toLowerCase();
+ const arr=sortedWords().filter(o=>(WF.f==="all"||o.s===WF.f)&&(!q||o.w.toLowerCase().includes(q)||String(o.i+1)===q||(ES[o.w]||[""])[0].toLowerCase().includes(q)));
+ $("wlist").innerHTML=arr.length?arr.map(o=>{const t=STAT[o.s],m=ES[o.w]||["","🐝"];
+  const sub=o.s==="nueva"?"nivel "+(Math.floor(o.i/PER)+1):o.f?`falló ${o.f} ${o.f===1?"vez":"veces"}`:"sin errores";
+  return `<button class="wrow ${o.w===lastGrown?"glowrow":""}" style="border-left-color:${t.c}" onclick="gardenTap('${o.w}','list')"><span class="wn">${o.i+1}</span><span class="we">${m[1]}</span><span class="wt"><b>${o.w}</b><small>${m[0]} · ${sub}</small></span><span class="ws"><em style="color:${o.s==="nueva"?"#D1D1D1":"#EF9F27"}">${t.st}</em><small style="color:${t.tc}">${t.n}</small></span><span class="wm">🎤</span></button>`}).join(""):`<div class="note" style="padding:20px">No hay palabras aquí 🐝</div>`;
+}
+function practiceHardest(){
+ const arr=sortedWords().slice().sort((a,b)=>STAT[a.s].r-STAT[b.s].r||b.f-a.f||a.i-b.i).filter(o=>o.s==="cuesta"||o.s==="apr").slice(0,10).map(o=>o.w);
+ if(!arr.length){popup("good",`<div class="fbt" style="font-size:26px">¡No hay palabras difíciles!</div><div class="fbtx">Primero aprende y juega algunos niveles 🐝</div><div class="row"><button class="btn green" onclick="closePop()">OK</button></div>`);return}
+ startGame("hard",shuffle(arr));
 }
 
 /* ---- racha ---- */
@@ -827,7 +876,7 @@ $("btnMic").onclick=()=>{if(G.peeking)return;const ok=startRec({word:G.word,btn:
 $("btnCheck").onclick=check;
 $("btnClear").onclick=()=>{stopRec();clearAns();$("msg").textContent="";renderBoxes()};
 $("btnKb").onclick=()=>useKb(!kbOn);
-$("btnBack").onclick=()=>{stopRec();stopSpeak();if(G.mode==="garden"){openGarden();return}renderHome();show("home")};
+$("btnBack").onclick=()=>{stopRec();stopSpeak();if(G.mode==="garden"){G.from==="list"?openWords():openGarden();return}renderHome();show("home")};
 $("lback").onclick=()=>{stopRec();stopSpeak();renderHome();show("home")};
 $("lsay").onclick=()=>say(L.list[L.i],.8);
 $("lspell").onclick=()=>spellAnim(L.list[L.i],$("lboxes"));
